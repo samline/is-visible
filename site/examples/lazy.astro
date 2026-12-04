@@ -24,6 +24,11 @@ import './_styles.css'
         article.textContent = `${(article as HTMLElement).dataset.src} loaded`
       },
     })
+  }, {
+    'Scroll to the end': root => {
+      const feed = root.querySelector<HTMLElement>('[data-preview="lazy"]')!
+      feed.scrollTop = feed.scrollHeight
+    },
   })
 </script>
 

@@ -12,6 +12,13 @@ import './_styles.css'
   import { isVisible } from '@samline/is-visible'
   import { preview } from '../../shared/lib/preview'
 
+  // The panel sits 14rem down the box: bring it into view.
+  const scrollToPanel = (box: HTMLElement) => {
+    const panel = box.querySelector<HTMLElement>('.panel')!
+    box.scrollTop +=
+      panel.getBoundingClientRect().top - box.getBoundingClientRect().top - 16
+  }
+
   preview('pause', root => {
     const box = root.querySelector<HTMLElement>('[data-preview="pause"]')!
     const panel = box.querySelector<HTMLElement>('.panel')!
@@ -31,6 +38,18 @@ import './_styles.css'
       stop()
       clearInterval(timer)
     }
+  }, {
+    'Scroll to the panel': root => {
+      const box = root.querySelector<HTMLElement>('[data-preview="pause"]')!
+      scrollToPanel(box)
+    },
+    'Scroll away again': root => {
+      const box = root.querySelector<HTMLElement>('[data-preview="pause"]')!
+      scrollToPanel(box)
+      setTimeout(() => {
+        if (box.isConnected) box.scrollTop = 0
+      }, 1400)
+    },
   })
 </script>
 

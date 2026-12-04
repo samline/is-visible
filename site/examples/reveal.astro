@@ -21,6 +21,11 @@ import './_styles.css'
       threshold: 0.2,
       visible: (_entry, section) => section.classList.add('is-visible'),
     })
+  }, {
+    'Scroll to the end': root => {
+      const list = root.querySelector<HTMLElement>('[data-preview="reveal"]')!
+      list.scrollTop = list.scrollHeight
+    },
   })
 </script>
 

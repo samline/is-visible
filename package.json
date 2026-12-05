@@ -125,7 +125,7 @@
     }
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "1.65.2",
     "@samline/internal": "^1.0.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^24.13.5",

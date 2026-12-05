@@ -9,6 +9,6 @@
 }
 .preview-item {
   padding: 1.25rem;
-  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-control);
+  background: var(--color-bg-soft);
 }

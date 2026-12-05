@@ -6,7 +6,7 @@ export default [
     tab: 'Reveal',
     title: 'Reveal sections once as they enter',
     description:
-      'once stops observing after the first entry. Without JavaScript or IntersectionObserver the content stays visible.',
+      'Scroll the box to bring each section in. once stops observing after the first entry. Without JavaScript or IntersectionObserver the content stays visible.',
     files: {
       html: `<div id="list" tabindex="0" role="region" aria-label="Scrollable sections">
   <section class="reveal">First section</section>
@@ -44,7 +44,7 @@ isVisible(list.querySelectorAll('.reveal'), {
     tab: 'Lazy load',
     title: 'Load content just before it is needed',
     description:
-      'rootMargin starts loading 200px before an item scrolls in. Each item loads exactly once.',
+      'Scroll the box: each story loads just before it arrives. rootMargin starts loading 200px before an item scrolls in. Each item loads exactly once.',
     files: {
       html: `<div id="feed" tabindex="0" role="region" aria-label="Scrollable feed">
   <article data-src="Story 1">Loading…</article>
@@ -83,7 +83,7 @@ isVisible(feed.querySelectorAll('[data-src]'), {
     tab: 'Pause off-screen',
     title: 'Run work only while it is on screen',
     description:
-      'inOut reports leaving too: a counter runs while half of its panel is visible and pauses when it leaves.',
+      'Scroll the box down to the panel and back: the count runs only while it is visible. inOut reports leaving too: a counter runs while half of its panel is visible and pauses when it leaves.',
     files: {
       html: `<div id="box" tabindex="0" role="region" aria-label="Scrollable box">
   <p>Scroll down to the panel.</p>
@@ -91,7 +91,7 @@ isVisible(feed.querySelectorAll('[data-src]'), {
   <p style="height: 20rem"></p>
 </div>`,
       css: `#box { height: 12rem; overflow-y: auto; padding: 1rem; border: 1px solid #ccc; }
-#panel { margin-top: 14rem; padding: 1rem; border: 1px solid #15803d; }`,
+#panel { margin-top: 14rem; padding: 1rem; border-left: 4px solid #15803d; background: #f3f3f3; }`,
       js: `const box = document.querySelector('#box')
 const panel = document.querySelector('#panel')
 const ticks = document.querySelector('#ticks')

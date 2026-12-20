@@ -3,7 +3,7 @@
 // browser bundle parses as a classic script, and no website or dev file leaks.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { readFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import vm from 'node:vm'
 
@@ -58,4 +58,42 @@ for (const entry of targets.require) {
 for (const path of paths)
   if (/^dist\/browser\/.*\.global\.js$/.test(path))
     new vm.Script(await readFile(dist(path), 'utf8'), { filename: path })
+// Infer the public action type from a separate package. Checking imports alone
+// misses TS2742 when declaration emit would reference a private dist chunk.
+const fixture = await mkdtemp('.action-consumer-')
+try {
+  const dependency = `${fixture}/node_modules/@samline/is-visible`
+  await mkdir(dependency, { recursive: true })
+  await cp('dist', `${dependency}/dist`, { recursive: true })
+  await cp('package.json', `${dependency}/package.json`)
+  await writeFile(`${fixture}/package.json`, '{}')
+  const source = `import { createVisibilityAction } from '@samline/is-visible/svelte'
+export const action = createVisibilityAction()
+`
+  for (const ext of ['mts', 'cts']) await writeFile(`${fixture}/index.${ext}`, source)
+  execFileSync(
+    process.execPath,
+    [
+      createRequire(import.meta.url).resolve('typescript/bin/tsc'),
+      '--strict',
+      '--declaration',
+      '--emitDeclarationOnly',
+      '--module',
+      'nodenext',
+      '--target',
+      'es2022',
+      '--skipLibCheck',
+      'index.mts',
+      'index.cts',
+    ],
+    { cwd: fixture, stdio: 'inherit' }
+  )
+  for (const ext of ['mts', 'cts']) {
+    const declaration = await readFile(`${fixture}/index.d.${ext}`, 'utf8')
+    assert.match(declaration, /UseIsVisibleOptions/)
+    assert.doesNotMatch(declaration, /node_modules|\/dist\//)
+  }
+} finally {
+  await rm(fixture, { recursive: true, force: true })
+}
 console.log(`Published package verified (${paths.size} files).`)

@@ -1,11 +1,14 @@
 import { writable, type Readable } from 'svelte/store'
 
-import { observeState, type VisibilityStateOptions } from '../vanilla/state.js'
+import {
+  observeState,
+  type VisibilityStateOptions as UseIsVisibleOptions,
+} from '../vanilla/state.js'
 
 export * from '../core/index.js'
 export { observeVisibility } from '../vanilla/observe.js'
 
-export type UseIsVisibleOptions = VisibilityStateOptions
+export type { UseIsVisibleOptions }
 
 export interface VisibilityActionReturn<TParameter> {
   update?: (parameter: TParameter) => void
@@ -59,4 +62,5 @@ export const useIsVisible = <TElement extends Element = HTMLElement>(
 /** Shortcut when only the action is needed. */
 export const createVisibilityAction = <TElement extends Element = HTMLElement>(
   options: UseIsVisibleOptions = {}
-) => useIsVisible<TElement>(options).action
+): VisibilityAction<TElement, UseIsVisibleOptions | undefined> =>
+  useIsVisible<TElement>(options).action

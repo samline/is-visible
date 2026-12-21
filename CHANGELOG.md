@@ -2,10 +2,11 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/).
 
-## [Unreleased]
+## [1.1.3] - 2026-12-21
 
 ### Fixed
 
+- Keep inferred Svelte action types portable when consumers emit TypeScript declarations.
 - Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
 
 ## [1.1.2] - 2026-11-27
